@@ -1,0 +1,14 @@
+﻿jsonschema
+PyYAML
+rich
+pandas
+pydantic
+pytest
+requests
+python-dotenv
+openai
+opencv-python
+python-dotenv
+pillow
+zai-sdk
+oss2

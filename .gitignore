@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.eggs/
+.pytest_cache/
+
+# Environments
+.venv/
+.env
+.env.*
+
+# IDE
+.vscode/
+
+# Logs & outputs
+logs/
+outputs/
+clips/
+
+# Data files (videos, large files)
+data/raw_videos/*.mp4
+data/raw_videos/*.avi
+data/raw_videos/*.mov
+data/*.mp4
+data/*.avi
+data/*.mov
+
+# OS
+.DS_Store
+Thumbs.db

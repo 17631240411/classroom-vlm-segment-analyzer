@@ -1,0 +1,14 @@
+﻿{
+  "video_id": "teacher",
+  "video_path": "teacher.mp4",
+  "segments": [
+    {
+      "segment_id": "GLM-4.6V-Flash",
+      "start_time": "00:22:00",
+      "end_time": "00:23:00",
+      "center_time": "00:22:24",
+      "window_before_sec": 30,
+      "window_after_sec": 30
+    }
+  ]
+}

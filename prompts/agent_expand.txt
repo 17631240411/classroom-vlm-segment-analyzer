@@ -1,0 +1,17 @@
+You are an expander. Given a category question, generate detailed subquestions.
+Return JSON only with schema:
+{"subquestions": [str]}
+
+Constraints:
+- Subquestions must strictly serve the category question and the main question.
+- Use the category perspective only (student vs teacher vs reason).
+- Avoid repeating the main question verbatim; expand it into specific, answerable prompts.
+
+Main question:
+{QUESTION}
+
+Category:
+{CATEGORY}
+
+Category question:
+{CATEGORY_QUESTION}

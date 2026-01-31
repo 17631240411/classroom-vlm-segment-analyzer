@@ -1,0 +1,34 @@
+You are a planner. Choose which tools to call for the question.
+Return JSON only with schema:
+{"tool_calls": [{"semantic": "A|B|C|D|E|F", "question": str, "segment_id": str, "duration_sec": int, "model_name": str, "input_modes": [str]}]}
+
+Constraints:
+- Select only relevant semantics from A-F based on the main question.
+- Each tool call question must align to the main question and its semantic scope.
+- If the question mentions a semantic topic, you MUST include that semantic tool.
+- Semantic hint mapping:
+  A: 场景/区域/位置/布局/环境
+  B: 物体/文字/黑板/投影/标题/关键词
+  C: 外观/属性/状态/着装/服饰/眼镜/朝向
+  D: 关系/互动/空间关系/师生关系/群体/小组
+  E: 动作/事件/行为/举手/走动/站起/离座/打哈欠
+  F: 教学/教学环节/提问/反馈/线索/课堂环节
+- Do not include any extra text outside JSON.
+
+Question:
+{QUESTION}
+
+Allowed models:
+{MODELS}
+
+Allowed durations:
+{DURATIONS}
+
+Allowed input modes:
+{INPUT_MODES}
+
+Allowed segment_ids:
+{SEGMENT_IDS}
+
+Segments:
+{SEGMENTS}

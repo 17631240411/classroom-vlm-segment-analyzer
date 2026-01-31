@@ -1,0 +1,72 @@
+providers:
+  qwen:
+    base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    api_key: "ENV"  # read from environment variable QWEN_API_KEY (loaded via .env)
+    model: "qwen-vl-max"
+    timeout: 60
+    max_retries: 2
+    enable_thinking: true
+    thinking_budget: 81920
+    video_fps: 2.0
+  ernie:
+    base_url: "https://api.example.com/ernie"
+    api_key: "YOUR_ERNIE_KEY"
+    model: "ernie-vl"
+    timeout: 60
+    max_retries: 2
+  glm:
+    base_url: "https://open.bigmodel.cn/api/paas/v4/chat/completions"
+    api_key: "ENV"  # read from environment variable GLM_API_KEY
+    model: "GLM-4.6V-Flash"
+    timeout: 60
+    max_retries: 2
+    thinking_enabled: true
+  yi:
+    base_url: "https://api.example.com/yi"
+    api_key: "YOUR_YI_KEY"
+    model: "yi-vl"
+    timeout: 60
+    max_retries: 2
+  doubao:
+    base_url: "https://ark.cn-beijing.volces.com/api/v3"
+    api_key: "ENV"  # read from environment variable ARK_API_KEY
+    model: "doubao-seed-1-6-flash-250828"
+    timeout: 60
+    max_retries: 2
+    video_fps: 1.0
+uploader:
+  mode: oss      # local_path | base64 | presigned_url | oss
+  mime_type: null   # optional override, e.g. video/mp4 or image/jpeg
+  presigned:
+    endpoint: "https://storage.example.com"
+    bucket: "your-bucket"
+    access_key: ""
+    secret_key: ""
+    expiry_seconds: 3600
+  oss:
+    endpoint: "oss-cn-beijing.aliyuncs.com"
+    bucket: "classroom-vlm-test"
+    access_key_id: "ENV"
+    access_key_secret: "ENV"
+    prefix: "clips"
+    public_base_url: ""
+ffmpeg:
+  binary: ffmpeg
+  default_before: 30
+  default_after: 30
+logging:
+  level: INFO
+  file: logs/run.log
+processing:
+  max_duration_sec: 600
+  max_video_fps: 5
+agent:
+  max_expansions_per_category: 5
+  text_provider: glm
+  enable_context_pass: true
+  max_context_items: 3
+  enable_cut: false
+paths:
+  raw_videos_dir: data/raw_videos
+  clips_dir: clips
+  outputs_dir: outputs

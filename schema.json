@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SegmentAnalysis",
+  "type": "object",
+  "required": ["summary"],
+  "properties": {
+    "segment_id": {"type": "string"},
+    "start_time": {"type": "string"},
+    "end_time": {"type": "string"},
+    "summary": {"type": "string"},
+    "observations": {"type": "array", "items": {"type": "string"}},
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["time", "description"],
+        "properties": {
+          "time": {"type": "string"},
+          "fuzzy_time": {"type": "string"},
+          "description": {"type": "string"},
+          "region_hint": {"type": "string"}
+        }
+      }
+    },
+    "student_engagement_findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["behavior", "confidence"],
+        "properties": {
+          "who": {"type": "string"},
+          "behavior": {"type": "string"},
+          "duration_estimate": {"type": "string"},
+          "confidence": {"type": "number"}
+        }
+      }
+    },
+    "teacher_activity": {"type": "array", "items": {"type": "string"}},
+    "inferences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["hypothesis", "support_evidence_ids", "confidence"],
+        "properties": {
+          "hypothesis": {"type": "string"},
+          "support_evidence_ids": {"type": "array", "items": {"type": "integer"}},
+          "confidence": {"type": "number"}
+        }
+      }
+    },
+    "recommendations": {"type": "array", "items": {"type": "string"}},
+    "uncertainty": {"type": "array", "items": {"type": "string"}},
+    "model_meta": {
+      "type": "object",
+      "required": ["provider", "model", "input_mode", "latency_ms", "retries"],
+      "properties": {
+        "provider": {"type": "string"},
+        "model": {"type": "string"},
+        "input_mode": {"type": "string"},
+        "latency_ms": {"type": "number"},
+        "retries": {"type": "integer"}
+      }
+    }
+  }
+}
